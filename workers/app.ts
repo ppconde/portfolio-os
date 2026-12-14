@@ -8,13 +8,14 @@ const requestHandler = createRequestHandler(
   import.meta.env.MODE
 );
 
-export default {
+// Annotated (not `satisfies`) so cloudflare.config.ts can infer ctx.exports from this module without a cycle.
+const handler: ExportedHandler<Env> = {
   async fetch(request, env, ctx) {
     // The Mancala lounge's WebSocket goes to its one Durable Object.
     if (new URL(request.url).pathname === '/api/room') {
       if (request.headers.get('Upgrade') !== 'websocket')
         return new Response('Expected a WebSocket', { status: 426 });
-      return env.ROOM.getByName('blob-club').fetch(request);
+      return ctx.exports.Room.getByName('blob-club').fetch(request);
     }
 
     // Dev: plain env var. Prod: Cloudflare Secrets Store.
@@ -33,4 +34,6 @@ export default {
 
     return requestHandler(request, context);
   },
-} satisfies ExportedHandler<Env>;
+};
+
+export default handler;

@@ -17,7 +17,6 @@
       "!**/playwright-report",
       "!**/test-results",
       "!**/blob-report",
-      "!worker-configuration.d.ts",
       "!.agents",
       "!.claude",
       "!skills-lock.json",
