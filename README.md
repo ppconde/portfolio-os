@@ -35,7 +35,7 @@ The Projects page needs a GitHub token. See [DEV-NOTES.md](DEV-NOTES.md) for tha
 | --- | --- |
 | `pnpm run dev` | Start the dev server |
 | `pnpm run typecheck` | Check the Worker types are current, generate route types and type-check |
-| `pnpm typegen` | Regenerate the Worker types after changing `wrangler.jsonc` |
+| `pnpm typegen` | Regenerate the Worker types from `cloudflare.config.ts` (typecheck runs it) |
 | `pnpm run check` | Lint and format with Biome, applying fixes |
 | `pnpm test` | Run the Playwright tests |
 | `pnpm run deploy` | Build and deploy to Cloudflare |
